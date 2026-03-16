@@ -1,0 +1,14 @@
+<h1>{{ book.title }}</h1>
+
+<p>Autor: {{ book.author }}</p>
+<p>ISBN: {{ book.isbn }}</p>
+
+{% if loan %}
+    <p style="color:red;">Libro prestado</p>
+{% else %}
+    <p style="color:green;">Disponible</p>
+{% endif %}
+
+<a href="{% url 'book_list' %}">Volver</a>
+
+

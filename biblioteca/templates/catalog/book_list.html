@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>📚 Libros</h1>
+
+<a class="btn" href="{% url 'book_create' %}">+ Crear libro</a>
+
+<ul>
+    {% for book in books %}
+    <li>
+            {{ book.title }}
+        </a>
+
+        {% if book.is_loaned %}
+            <span style="color:red;">(Prestado)</span>
+        {% else %}
+            <span style="color:green;">(Disponible)</span>
+        {% endif %}
+    </li>
+{% endfor %}
+</ul>
+
+{% endblock %}
+
+
